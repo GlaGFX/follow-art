@@ -3,8 +3,17 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Section } from "./Section";
+import type { Testimonial } from "@/lib/supabase/types";
 
-const TESTIMONIALS = [
+interface DisplayTestimonial {
+  readonly name: string;
+  readonly role: string;
+  readonly country: string;
+  readonly flag: string;
+  readonly quote: string;
+}
+
+const FALLBACK_TESTIMONIALS: readonly DisplayTestimonial[] = [
   {
     name: "Teona Toderel",
     role: "Visual Artist",
@@ -21,10 +30,37 @@ const TESTIMONIALS = [
   },
 ];
 
-export function TestimonialsSection() {
+function countryCodeToFlag(code: string): string {
+  return String.fromCodePoint(
+    ...code
+      .toUpperCase()
+      .split("")
+      .map((c) => 127397 + c.charCodeAt(0))
+  );
+}
+
+function mapTestimonial(t: Testimonial): DisplayTestimonial {
+  return {
+    name: t.name,
+    role: t.role,
+    country: t.country,
+    flag: countryCodeToFlag(t.country_code),
+    quote: t.quote,
+  };
+}
+
+interface TestimonialsSectionProps {
+  readonly testimonials?: Testimonial[];
+}
+
+export function TestimonialsSection({ testimonials = [] }: TestimonialsSectionProps) {
+  const data: readonly DisplayTestimonial[] =
+    testimonials.length > 0
+      ? testimonials.map(mapTestimonial)
+      : FALLBACK_TESTIMONIALS;
   const [current, setCurrent] = useState(0);
 
-  const next = () => setCurrent((prev) => (prev + 1) % TESTIMONIALS.length);
+  const next = () => setCurrent((prev) => (prev + 1) % data.length);
 
   return (
     <Section theme="blue" className="flex flex-col justify-center">
@@ -43,23 +79,23 @@ export function TestimonialsSection() {
             className="bg-white text-black p-8 md:p-12 rounded-lg shadow-xl"
           >
             <blockquote className="text-body-lg mb-8 leading-relaxed">
-              {TESTIMONIALS[current].quote}
+              {data[current].quote}
             </blockquote>
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-neutral-200 rounded-full" />
               <div>
-                <p className="font-body font-medium">{TESTIMONIALS[current].name}</p>
-                <p className="text-sm text-neutral-500">{TESTIMONIALS[current].role}</p>
-                <p className="text-sm text-neutral-500">{TESTIMONIALS[current].country}</p>
+                <p className="font-body font-medium">{data[current].name}</p>
+                <p className="text-sm text-neutral-500">{data[current].role}</p>
+                <p className="text-sm text-neutral-500">{data[current].country}</p>
               </div>
-              <span className="text-2xl ml-auto">{TESTIMONIALS[current].flag}</span>
+              <span className="text-2xl ml-auto">{data[current].flag}</span>
             </div>
           </motion.div>
         </AnimatePresence>
 
         <div className="flex justify-end mt-6 gap-4">
           <span className="text-sm opacity-60">
-            {current + 1} / {TESTIMONIALS.length}
+            {current + 1} / {data.length}
           </span>
           <button onClick={next} className="text-sm hover:underline">
             Next &rarr;

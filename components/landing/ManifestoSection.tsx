@@ -3,8 +3,14 @@
 import { motion } from "framer-motion";
 import { Section } from "./Section";
 import { Marquee } from "@/components/shared/Marquee";
+import type { FeaturedMember } from "@/lib/supabase/types";
 
-const MEMBERS = [
+interface DisplayMember {
+  readonly name: string;
+  readonly role: string;
+}
+
+const FALLBACK_MEMBERS: readonly DisplayMember[] = [
   { name: "Teona Toderel", role: "Artist" },
   { name: "Erin J Coholan", role: "Artist" },
   { name: "Baimba Kamara", role: "Curator" },
@@ -29,7 +35,16 @@ function MemberChip({ name, role }: { name: string; role: string }) {
   );
 }
 
-export function ManifestoSection() {
+interface ManifestoSectionProps {
+  readonly members?: FeaturedMember[];
+}
+
+export function ManifestoSection({ members = [] }: ManifestoSectionProps) {
+  const data: readonly DisplayMember[] =
+    members.length > 0
+      ? members.map((m) => ({ name: m.name, role: m.role }))
+      : FALLBACK_MEMBERS;
+
   return (
     <Section theme="blue" className="pb-0">
       <motion.div
@@ -59,12 +74,12 @@ export function ManifestoSection() {
 
       <div className="space-y-4 -mx-4 md:-mx-8">
         <Marquee speed={40} direction="left">
-          {MEMBERS.map((m) => (
+          {data.map((m) => (
             <MemberChip key={m.name} {...m} />
           ))}
         </Marquee>
         <Marquee speed={35} direction="right">
-          {MEMBERS.map((m) => (
+          {data.map((m) => (
             <MemberChip key={m.name} {...m} />
           ))}
         </Marquee>

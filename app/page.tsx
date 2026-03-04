@@ -8,8 +8,14 @@ import { ConnectoryDetailsSection } from "@/components/landing/ConnectoryDetails
 import { TestimonialsSection } from "@/components/landing/TestimonialsSection";
 import { ManifestoSection } from "@/components/landing/ManifestoSection";
 import { JoinUsSection } from "@/components/landing/JoinUsSection";
+import { getTestimonials, getFeaturedMembers } from "@/lib/supabase/queries";
 
-export default function Home() {
+export default async function Home() {
+  const [testimonials, featuredMembers] = await Promise.all([
+    getTestimonials(),
+    getFeaturedMembers(),
+  ]);
+
   return (
     <>
       <HeroSection />
@@ -19,8 +25,8 @@ export default function Home() {
       <NexusCardDetailsSection />
       <ConnectoryHeroSection />
       <ConnectoryDetailsSection />
-      <TestimonialsSection />
-      <ManifestoSection />
+      <TestimonialsSection testimonials={testimonials} />
+      <ManifestoSection members={featuredMembers} />
       <JoinUsSection />
     </>
   );

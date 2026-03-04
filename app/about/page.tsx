@@ -3,6 +3,7 @@ import { Section } from "@/components/landing/Section";
 import { PhilosophySections } from "@/components/about/PhilosophySections";
 import { TeamSection } from "@/components/about/TeamSection";
 import { TimelineSection } from "@/components/about/TimelineSection";
+import { getTeamMembers } from "@/lib/supabase/queries";
 
 export const metadata: Metadata = {
   title: "About | FOLLOW.ART",
@@ -10,7 +11,9 @@ export const metadata: Metadata = {
     "Learn about FOLLOW.ART — the first and only network made for curators and artists. Discover our story, team, and roadmap.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const teamMembers = await getTeamMembers();
+
   return (
     <>
       {/* Hero */}
@@ -30,7 +33,7 @@ export default function AboutPage() {
 
       {/* Team */}
       <Section theme="white" className="min-h-0 bg-neutral-50">
-        <TeamSection />
+        <TeamSection teamMembers={teamMembers} />
       </Section>
 
       {/* Timeline / Roadmap */}

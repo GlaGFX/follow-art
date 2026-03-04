@@ -1,14 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import type { TeamMember as SupabaseTeamMember } from "@/lib/supabase/types";
 
-interface TeamMember {
+interface DisplayTeamMember {
   readonly name: string;
   readonly role: string;
   readonly email: string | null;
 }
 
-const TEAM_MEMBERS: readonly TeamMember[] = [
+const FALLBACK_TEAM_MEMBERS: readonly DisplayTeamMember[] = [
   {
     name: "Veronika Gorbacova",
     role: "Head of Curatorial Collaboration",
@@ -34,7 +35,7 @@ const TEAM_MEMBERS: readonly TeamMember[] = [
     role: "CEO",
     email: null,
   },
-] as const;
+];
 
 const cardVariants = {
   hidden: { opacity: 0, y: 30 },
@@ -49,7 +50,7 @@ function TeamMemberCard({
   member,
   index,
 }: {
-  readonly member: TeamMember;
+  readonly member: DisplayTeamMember;
   readonly index: number;
 }) {
   return (
@@ -76,7 +77,16 @@ function TeamMemberCard({
   );
 }
 
-export function TeamSection() {
+interface TeamSectionProps {
+  readonly teamMembers?: SupabaseTeamMember[];
+}
+
+export function TeamSection({ teamMembers = [] }: TeamSectionProps) {
+  const data: readonly DisplayTeamMember[] =
+    teamMembers.length > 0
+      ? teamMembers.map((m) => ({ name: m.name, role: m.role, email: m.email }))
+      : FALLBACK_TEAM_MEMBERS;
+
   return (
     <div className="max-w-5xl mx-auto py-16 md:py-24 px-4 md:px-8">
       <motion.h2
@@ -89,7 +99,7 @@ export function TeamSection() {
         Our Team
       </motion.h2>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 md:gap-10">
-        {TEAM_MEMBERS.map((member, index) => (
+        {data.map((member, index) => (
           <TeamMemberCard key={member.name} member={member} index={index} />
         ))}
       </div>

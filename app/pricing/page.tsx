@@ -49,6 +49,10 @@ function CheckIcon() {
   );
 }
 
+// TODO: Future Supabase integration — getPricingTiers() and getActivePromos()
+// are available in @/lib/supabase/queries. This page is a client component with
+// complex interactive state; convert to server wrapper + client content when
+// Supabase pricing data is ready.
 export default function PricingPage() {
   const [billingPeriod, setBillingPeriod] = useState(0);
   const [comparisonIndex, setComparisonIndex] = useState(0);

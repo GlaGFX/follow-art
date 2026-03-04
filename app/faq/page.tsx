@@ -129,6 +129,9 @@ function CategorySection({
   );
 }
 
+// TODO: Future Supabase integration — getFaqItems() is available in
+// @/lib/supabase/queries but the hardcoded content here is more comprehensive
+// than the seed data. Swap to Supabase when the CMS content is equally rich.
 export default function FaqPage() {
   return (
     <Section theme="white">
