@@ -3,6 +3,7 @@ import { archivoBlack, dmSans, caveat } from "@/lib/fonts";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { StickyJoinButton } from "@/components/layout/StickyJoinButton";
+import { SmoothScroll } from "@/components/shared/SmoothScroll";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -34,10 +35,12 @@ export default function RootLayout({
       className={`${archivoBlack.variable} ${dmSans.variable} ${caveat.variable}`}
     >
       <body className="font-body antialiased">
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <StickyJoinButton />
+        <SmoothScroll>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <StickyJoinButton />
+        </SmoothScroll>
       </body>
     </html>
   );
