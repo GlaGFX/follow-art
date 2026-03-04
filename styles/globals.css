@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-orange: #F4793A;
+  --c-blue: #8498AC;
+  --c-pink: #C5939D;
+  --c-green: #8E9487;
+  --c-black: #000000;
+  --c-white: #FFFFFF;
+  --c-error: #EA1B4F;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-dm-sans), Helvetica, Arial, sans-serif;
+  color: var(--c-black);
+  overflow-x: hidden;
+}
+
+.text-mega {
+  font-size: clamp(4rem, 15vw, 15rem);
+  line-height: 0.85;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.text-section-heading {
+  font-size: clamp(3rem, 10vw, 10rem);
+  line-height: 0.9;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.text-body-lg {
+  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+  line-height: 1.4;
+}
+
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
