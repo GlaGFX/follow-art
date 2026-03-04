@@ -9,7 +9,10 @@ import type {
 } from "./types";
 
 function isSupabaseConfigured(): boolean {
-  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL);
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
 }
 
 export async function getTestimonials(): Promise<Testimonial[]> {
@@ -132,7 +135,8 @@ export async function getActivePromos(): Promise<Promo[]> {
     const { data, error } = await supabase
       .from("promos")
       .select("*")
-      .eq("is_active", true);
+      .eq("is_active", true)
+      .order("created_at", { ascending: false });
 
     if (error || !data || data.length === 0) {
       return [];
